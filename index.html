@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Issues Tracker</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100">
+
+<!-- Navbar -->
+<nav class="bg-white shadow-md flex justify-between items-center p-4">
+  <h1 class="text-xl font-bold flex items-center gap-2">
+    <img src="./Group.png" class="w-8 h-8"/>
+    Issues Tracker
+  </h1>
+  <div class="flex gap-2">
+    <input id="searchInput" placeholder="Search Issue..." class="input input-bordered" />
+    <button onclick="searchIssue()" class="btn btn-primary">Search</button>
+  </div>
+</nav>
+
+<!-- Tabs -->
+<div class="flex justify-center gap-4 my-4">
+  <button id="allTab" onclick="loadAll()" class="tab btn btn-outline btn-sm active">All</button>
+  <button id="openTab" onclick="loadOpen()" class="tab btn btn-outline btn-sm">Open</button>
+  <button id="closedTab" onclick="loadClosed()" class="tab btn btn-outline btn-sm">Closed</button>
+</div>
+
+<!-- Spinner -->
+<div id="spinner" class="flex justify-center items-center py-10 hidden">
+  <span class="loading loading-bars loading-xl"></span>
+</div>
+
+<!-- Issue Container -->
+<div id="issue-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4"></div>
+
+<!-- Modal -->
+<dialog id="issueModal" class="modal">
+  <form method="dialog" class="modal-box">
+    <h3 id="modalTitle" class="font-bold text-lg"></h3>
+    <p id="modalDesc" class="py-2"></p>
+    <p id="modalStatus" class="py-1"></p>
+    <p id="modalAuthor" class="py-1"></p>
+    <p id="modalPriority" class="py-1"></p> 
+    <p id="modalLabel" class="py-1"></p>
+    <p id="modalCreated" class="py-1"></p>
+    <div class="modal-action">
+      <button class="btn">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
